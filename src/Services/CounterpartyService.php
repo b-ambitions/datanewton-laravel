@@ -28,17 +28,12 @@ class CounterpartyService
      */
     public function get(
         ?string $inn = null,
-        ?string $ogrn = null,
         array $filters = []
     ): array {
         $params = [];
 
         if ($inn) {
             $params['inn'] = $inn;
-        }
-
-        if ($ogrn) {
-            $params['ogrn'] = $ogrn;
         }
 
         if (!empty($filters)) {
@@ -63,7 +58,6 @@ class CounterpartyService
      */
     public function getWithFilters(
         ?string $inn = null,
-        ?string $ogrn = null,
         array $filters = [
             'ROSSTAT_BLOCK',
             'ADDRESS_BLOCK',
