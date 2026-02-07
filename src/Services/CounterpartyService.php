@@ -22,7 +22,6 @@ class CounterpartyService
      * Получить общую информацию о контрагенте
      *
      * @param string|null $inn ИНН организации или ИП
-     * @param string|null $ogrn ОГРН или ОГРНИП
      * @param array $filters Дополнительные секции данных
      * @return array
      */
@@ -37,7 +36,7 @@ class CounterpartyService
         }
 
         if (!empty($filters)) {
-            $params['filters'] = $filters;
+            $params['filters'] = implode(',', $filters);;
         }
 
         return $this->client->get('/v1/counterparty', $params);
